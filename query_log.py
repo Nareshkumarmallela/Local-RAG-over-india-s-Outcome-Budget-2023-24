@@ -13,7 +13,7 @@ import config
 
 log = logging.getLogger(__name__)
 
-QUERY_LOG = config.LOG_DIR / "queries.json"
+QUERY_LOG = config.LOG_DIR / "queries.jsonl"
 
 
 def log_query(question, search_query, scored, answer, timings):
@@ -40,6 +40,6 @@ def log_query(question, search_query, scored, answer, timings):
     try:
         config.LOG_DIR.mkdir(exist_ok=True)
         with QUERY_LOG.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(record, ensure_ascii= False) + "/n")
+            handle.write(json.dumps(record, ensure_ascii= False) + "\n")
     except OSError:
         log.warning("Could not write query log", exc_info=True)
