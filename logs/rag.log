@@ -1,0 +1,593 @@
+2026-12-23 19:13:14 INFO     core                 Opened collection 'my_docs' with 0 chunks
+2026-12-23 19:37:34 INFO     __main__             Loading documents from C:\Gen AI projects\rag-llama3\docs
+2026-12-23 19:37:39 INFO     __main__             Loaded Outcome.pdf (280 parts)
+2026-12-23 19:37:39 INFO     __main__             Loaded 280 documents
+2026-12-23 19:38:54 INFO     __main__             Loading documents from C:\Gen AI projects\rag-llama3\docs
+2026-12-23 19:38:59 INFO     __main__             Loaded Outcome.pdf (280 parts)
+2026-12-23 19:38:59 INFO     __main__             Loaded 280 documents
+2026-12-23 19:38:59 INFO     __main__             Split into 532 chunks, kept 529 after dropping tiny ones
+2026-12-23 19:38:59 ERROR    __main__             Every chunk was shorter than MIN_CHUNK_CHARS - check you documents
+2026-12-23 19:40:44 INFO     __main__             Loading documents from C:\Gen AI projects\rag-llama3\docs
+2026-12-23 19:40:50 INFO     __main__             Loaded Outcome.pdf (280 parts)
+2026-12-23 19:40:50 INFO     __main__             Loaded 280 documents
+2026-12-23 19:40:50 INFO     __main__             Split into 532 chunks, kept 529 after dropping tiny ones
+2026-12-23 19:40:50 ERROR    __main__             Every chunk was shorter than MIN_CHUNK_CHARS - check you documents
+2026-12-23 19:41:00 INFO     __main__             Loading documents from C:\Gen AI projects\rag-llama3\docs
+2026-12-23 19:41:06 INFO     __main__             Loaded Outcome.pdf (280 parts)
+2026-12-23 19:41:06 INFO     __main__             Loaded 280 documents
+2026-12-23 19:41:06 INFO     __main__             Split into 532 chunks, kept 532 after dropping tiny ones
+2026-12-23 19:41:06 ERROR    __main__             Every chunk was shorter than MIN_CHUNK_CHARS - check you documents
+2026-12-23 19:50:27 INFO     __main__             Loading documents from C:\Gen AI projects\rag-llama3\docs
+2026-12-23 19:50:31 INFO     __main__             Loaded Outcome.pdf (280 parts)
+2026-12-23 19:50:31 INFO     __main__             Loaded 280 documents
+2026-12-23 19:50:31 INFO     __main__             Split into 532 chunks, kept 529 after dropping tiny ones
+2026-12-23 19:50:32 INFO     __main__             Embedding and indexing 529 chunks (this is the slow part)
+2026-12-23 19:50:36 ERROR    __main__             Batch starting at 0 failed
+Traceback (most recent call last):
+  File "C:\Gen AI projects\rag-llama3\ingest.py", line 135, in main
+    store.add_documents(documents= batch, ids = ids[start:start + config.BATCH])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_core\vectorstores\base.py", line 259, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 627, in add_texts
+    embeddings = self._embedding_function.embed_documents(texts)
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_ollama\embeddings.py", line 324, in embed_documents
+    return self._client.embed(
+           ~~~~~~~~~~~~~~~~~~^
+        self.model,
+        ^^^^^^^^^^^
+    ...<3 lines>...
+        keep_alive=self.keep_alive,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )["embeddings"]
+    ^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\ollama\_client.py", line 446, in embed
+    return self._request(
+           ~~~~~~~~~~~~~^
+      EmbedResponse,
+      ^^^^^^^^^^^^^^
+    ...<9 lines>...
+      ).model_dump(exclude_none=True),
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\ollama\_client.py", line 203, in _request
+    return cls(**self._request_raw(*args, **kwargs).json())
+                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\ollama\_client.py", line 149, in _request_raw
+    raise ConnectionError(CONNECTION_ERROR_MESSAGE) from None
+ConnectionError: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download
+2026-12-23 19:52:37 INFO     __main__             Loading documents from C:\Gen AI projects\rag-llama3\docs
+2026-12-23 19:52:42 INFO     __main__             Loaded Outcome.pdf (280 parts)
+2026-12-23 19:52:42 INFO     __main__             Loaded 280 documents
+2026-12-23 19:52:42 INFO     __main__             Split into 532 chunks, kept 529 after dropping tiny ones
+2026-12-23 19:52:42 INFO     __main__             Embedding and indexing 529 chunks (this is the slow part)
+2026-12-23 19:53:12 ERROR    __main__             Batch starting at 0 failed
+Traceback (most recent call last):
+  File "C:\Gen AI projects\rag-llama3\ingest.py", line 135, in main
+    store.add_documents(documents= batch, ids = ids[start:start + config.BATCH])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_core\vectorstores\base.py", line 259, in add_documents
+    return self.add_texts(texts, metadatas, **kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 664, in add_texts
+    raise e
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 651, in add_texts
+    self._collection.upsert(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        metadatas=metadatas,  # type: ignore[arg-type]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        ids=ids_with_metadata,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\chromadb\api\models\Collection.py", line 521, in upsert
+    upsert_request = self._validate_and_prepare_upsert_request(
+        ids=ids,
+    ...<4 lines>...
+        uris=uris,
+    )
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 103, in wrapper
+    return func(self, *args, **kwargs)
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\chromadb\api\models\CollectionCommon.py", line 441, in _validate_and_prepare_upsert_request
+    validate_insert_record_set(record_set=upsert_records)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\chromadb\api\types.py", line 445, in validate_insert_record_set
+    validate_ids(record_set["ids"])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\chromadb\api\types.py", line 1017, in validate_ids
+    raise ValueError(f"Expected ID to be a str, got {id_}")
+ValueError: Expected ID to be a str, got <built-in method hexdigest of _hashlib.HASH object at 0x000001C80510F3F0> in upsert.
+2026-12-23 19:56:04 INFO     __main__             Loading documents from C:\Gen AI projects\rag-llama3\docs
+2026-12-23 19:56:09 INFO     __main__             Loaded Outcome.pdf (280 parts)
+2026-12-23 19:56:09 INFO     __main__             Loaded 280 documents
+2026-12-23 19:56:09 INFO     __main__             Split into 532 chunks, kept 529 after dropping tiny ones
+2026-12-23 19:56:09 INFO     __main__             Embedding and indexing 529 chunks (this is the slow part)
+2026-12-23 19:56:39 INFO     __main__             Indexed 100/529 (3.4 chunks/s)
+2026-12-23 19:57:08 INFO     __main__             Indexed 200/529 (3.4 chunks/s)
+2026-12-23 19:57:36 INFO     __main__             Indexed 300/529 (3.6 chunks/s)
+2026-12-23 19:58:05 INFO     __main__             Indexed 400/529 (3.5 chunks/s)
+2026-12-23 19:58:32 INFO     __main__             Indexed 500/529 (3.7 chunks/s)
+2026-12-23 19:58:40 INFO     __main__             Indexed 529/529 (3.6 chunks/s)
+2026-12-23 19:58:40 INFO     __main__             Done: collection holds 529 chunks (155.826472s total)
+2026-12-23 19:59:24 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-23 19:59:26 INFO     core                 Retrieved 0/4 within distance 0.65 in 2.19s
+2026-12-23 19:59:26 DEBUG    core                  [1] 0.6990 Outcome.pdf
+2026-12-23 19:59:26 DEBUG    core                  [2] 0.7184 Outcome.pdf
+2026-12-23 19:59:26 DEBUG    core                  [3] 0.7365 Outcome.pdf
+2026-12-23 19:59:26 DEBUG    core                  [4] 0.7369 Outcome.pdf
+2026-12-23 19:59:26 WARNING  core                 Nothing under the distance threshold for 'what is the budget allocation for the agriculture sector'
+2026-12-23 20:30:07 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-23 20:30:10 INFO     core                 Retrieved 0/4 within distance 0.65 in 2.95s
+2026-12-23 20:30:10 DEBUG    core                  [1] 0.6990 Outcome.pdf
+2026-12-23 20:30:10 DEBUG    core                  [2] 0.7184 Outcome.pdf
+2026-12-23 20:30:10 DEBUG    core                  [3] 0.7365 Outcome.pdf
+2026-12-23 20:30:10 DEBUG    core                  [4] 0.7369 Outcome.pdf
+2026-12-23 20:30:10 WARNING  core                 Nothing under the distance threshold for 'what is the budget allocation for the agriculture sector'
+2026-12-23 20:31:29 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-23 20:31:31 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.20s
+2026-12-23 20:31:31 DEBUG    core                  [1] 0.6990 Outcome.pdf
+2026-12-23 20:31:31 DEBUG    core                  [2] 0.7184 Outcome.pdf
+2026-12-23 20:31:31 DEBUG    core                  [3] 0.7365 Outcome.pdf
+2026-12-23 20:31:31 DEBUG    core                  [4] 0.7369 Outcome.pdf
+2026-12-23 20:32:12 INFO     core                 Generated 92 chars in 41.159548s
+2026-12-23 20:35:31 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-23 20:35:33 INFO     core                 Retrieved 1/4 within distance 0.80 in 2.22s
+2026-12-23 20:35:33 DEBUG    core                  [1] 0.7888 Outcome.pdf
+2026-12-23 20:35:33 DEBUG    core                  [2] 0.8060 Outcome.pdf
+2026-12-23 20:35:33 DEBUG    core                  [3] 0.8087 Outcome.pdf
+2026-12-23 20:35:33 DEBUG    core                  [4] 0.8427 Outcome.pdf
+2026-12-23 20:35:47 INFO     core                 Generated 48 chars in 13.068577s
+2026-12-23 22:04:27 INFO     __main__             Deleted C:\Gen AI projects\rag-llama3\chroma_db
+2026-12-23 22:04:27 INFO     __main__             Loading documents from C:\Gen AI projects\rag-llama3\docs
+2026-12-23 22:04:27 ERROR    __main__             No readable documents in C:\Gen AI projects\rag-llama3\docs - nothing to do
+2026-12-23 22:08:20 INFO     __main__             Loading documents from C:\Gen AI projects\rag-llama3\docs
+2026-12-23 22:08:25 INFO     __main__             Loaded Outcome.pdf (280 parts)
+2026-12-23 22:08:25 INFO     __main__             Loaded 280 documents
+2026-12-23 22:08:25 INFO     __main__             Split into 532 chunks, kept 529 after dropping tiny ones
+2026-12-23 22:08:25 INFO     __main__             Embedding and indexing 529 chunks (this is the slow part)
+2026-12-23 22:08:43 INFO     __main__             Indexed 100/529 (5.4 chunks/s)
+2026-12-23 22:09:05 INFO     __main__             Indexed 200/529 (4.6 chunks/s)
+2026-12-23 22:09:26 INFO     __main__             Indexed 300/529 (4.8 chunks/s)
+2026-12-23 22:09:49 INFO     __main__             Indexed 400/529 (4.5 chunks/s)
+2026-12-23 22:10:10 INFO     __main__             Indexed 500/529 (4.6 chunks/s)
+2026-12-23 22:10:17 INFO     __main__             Indexed 529/529 (4.5 chunks/s)
+2026-12-23 22:10:17 INFO     __main__             Done: collection holds 529 chunks (116.938576s total)
+2026-12-23 22:13:15 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-23 22:13:17 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.10s
+2026-12-23 22:13:17 DEBUG    core                  [1] 0.2542 Outcome.pdf
+2026-12-23 22:13:17 DEBUG    core                  [2] 0.3025 Outcome.pdf
+2026-12-23 22:13:17 DEBUG    core                  [3] 0.3370 Outcome.pdf
+2026-12-23 22:13:17 DEBUG    core                  [4] 0.3420 Outcome.pdf
+2026-12-23 22:14:38 INFO     core                 Generated 808 chars in 80.819958s
+2026-12-23 23:44:57 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-23 23:47:33 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-23 23:47:35 ERROR    __main__             Failed to answer <built-in method strip of str object at 0x000001E43728B870>
+Traceback (most recent call last):
+  File "C:\Gen AI projects\rag-llama3\ask.py", line 49, in main
+    show(*ask(question))
+          ~~~^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\core.py", line 116, in ask
+    kept, scored, timings["retrieval"] = retrieve(search_query, k, max_distance)
+                                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\core.py", line 100, in retrieve
+    scored = get_store().similarity_search_with_score(question, k= k)
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 848, in similarity_search_with_score
+    query_embedding = self._embedding_function.embed_query(query)
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_ollama\embeddings.py", line 334, in embed_query
+    return self.embed_documents([text])[0]
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_ollama\embeddings.py", line 324, in embed_documents
+    return self._client.embed(
+           ~~~~~~~~~~~~~~~~~~^
+        self.model,
+        ^^^^^^^^^^^
+    ...<3 lines>...
+        keep_alive=self.keep_alive,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )["embeddings"]
+    ^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\ollama\_client.py", line 450, in embed
+    json=EmbedRequest(
+         ~~~~~~~~~~~~^
+      model=model,
+      ^^^^^^^^^^^^
+    ...<4 lines>...
+      dimensions=dimensions,
+      ^^^^^^^^^^^^^^^^^^^^^^
+    ).model_dump(exclude_none=True),
+    ^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\pydantic\main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 2 validation errors for EmbedRequest
+input.str
+  Input should be a valid string [type=string_type, input_value=[<built-in method strip o... at 0x000001E43728B870>], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+input.json-or-python[json=list[str],python=chain[is-instance[Sequence],function-wrap[sequence_validator()]]].0
+  Input should be a valid string [type=string_type, input_value=<built-in method strip of...t at 0x000001E43728B870>, input_type=builtin_function_or_method]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+2026-12-23 23:48:08 ERROR    __main__             Failed to answer <built-in method strip of str object at 0x000001E436CA8DE0>
+Traceback (most recent call last):
+  File "C:\Gen AI projects\rag-llama3\ask.py", line 49, in main
+    show(*ask(question))
+          ~~~^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\core.py", line 116, in ask
+    kept, scored, timings["retrieval"] = retrieve(search_query, k, max_distance)
+                                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\core.py", line 100, in retrieve
+    scored = get_store().similarity_search_with_score(question, k= k)
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 848, in similarity_search_with_score
+    query_embedding = self._embedding_function.embed_query(query)
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_ollama\embeddings.py", line 334, in embed_query
+    return self.embed_documents([text])[0]
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_ollama\embeddings.py", line 324, in embed_documents
+    return self._client.embed(
+           ~~~~~~~~~~~~~~~~~~^
+        self.model,
+        ^^^^^^^^^^^
+    ...<3 lines>...
+        keep_alive=self.keep_alive,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )["embeddings"]
+    ^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\ollama\_client.py", line 450, in embed
+    json=EmbedRequest(
+         ~~~~~~~~~~~~^
+      model=model,
+      ^^^^^^^^^^^^
+    ...<4 lines>...
+      dimensions=dimensions,
+      ^^^^^^^^^^^^^^^^^^^^^^
+    ).model_dump(exclude_none=True),
+    ^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\pydantic\main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 2 validation errors for EmbedRequest
+input.str
+  Input should be a valid string [type=string_type, input_value=[<built-in method strip o... at 0x000001E436CA8DE0>], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+input.json-or-python[json=list[str],python=chain[is-instance[Sequence],function-wrap[sequence_validator()]]].0
+  Input should be a valid string [type=string_type, input_value=<built-in method strip of...t at 0x000001E436CA8DE0>, input_type=builtin_function_or_method]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+2026-12-23 23:48:12 ERROR    __main__             Failed to answer <built-in method strip of str object at 0x000001E436A09740>
+Traceback (most recent call last):
+  File "C:\Gen AI projects\rag-llama3\ask.py", line 49, in main
+    show(*ask(question))
+          ~~~^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\core.py", line 116, in ask
+    kept, scored, timings["retrieval"] = retrieve(search_query, k, max_distance)
+                                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\core.py", line 100, in retrieve
+    scored = get_store().similarity_search_with_score(question, k= k)
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_chroma\vectorstores.py", line 848, in similarity_search_with_score
+    query_embedding = self._embedding_function.embed_query(query)
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_ollama\embeddings.py", line 334, in embed_query
+    return self.embed_documents([text])[0]
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\langchain_ollama\embeddings.py", line 324, in embed_documents
+    return self._client.embed(
+           ~~~~~~~~~~~~~~~~~~^
+        self.model,
+        ^^^^^^^^^^^
+    ...<3 lines>...
+        keep_alive=self.keep_alive,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )["embeddings"]
+    ^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\ollama\_client.py", line 450, in embed
+    json=EmbedRequest(
+         ~~~~~~~~~~~~^
+      model=model,
+      ^^^^^^^^^^^^
+    ...<4 lines>...
+      dimensions=dimensions,
+      ^^^^^^^^^^^^^^^^^^^^^^
+    ).model_dump(exclude_none=True),
+    ^
+  File "C:\Gen AI projects\rag-llama3\.venv\Lib\site-packages\pydantic\main.py", line 280, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+pydantic_core._pydantic_core.ValidationError: 2 validation errors for EmbedRequest
+input.str
+  Input should be a valid string [type=string_type, input_value=[<built-in method strip o... at 0x000001E436A09740>], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+input.json-or-python[json=list[str],python=chain[is-instance[Sequence],function-wrap[sequence_validator()]]].0
+  Input should be a valid string [type=string_type, input_value=<built-in method strip of...t at 0x000001E436A09740>, input_type=builtin_function_or_method]
+    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+2026-12-23 23:50:59 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 01:36:37 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 01:39:16 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 01:39:21 INFO     core                 Retrieved 4/4 within distance 0.80 in 0.04s
+2026-12-25 01:39:21 DEBUG    core                  [1] 0.2569 Outcome.pdf
+2026-12-25 01:39:21 DEBUG    core                  [2] 0.2668 Outcome.pdf
+2026-12-25 01:39:21 DEBUG    core                  [3] 0.2705 Outcome.pdf
+2026-12-25 01:39:21 DEBUG    core                  [4] 0.2738 Outcome.pdf
+2026-12-25 01:40:21 INFO     core                 Generated 104 chars in 60.221324s
+2026-12-25 01:41:18 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 01:41:22 INFO     core                 Retrieved 4/4 within distance 0.80 in 0.15s
+2026-12-25 01:41:22 DEBUG    core                  [1] 0.2569 Outcome.pdf
+2026-12-25 01:41:22 DEBUG    core                  [2] 0.2668 Outcome.pdf
+2026-12-25 01:41:22 DEBUG    core                  [3] 0.2705 Outcome.pdf
+2026-12-25 01:41:22 DEBUG    core                  [4] 0.2738 Outcome.pdf
+2026-12-25 01:41:30 INFO     core                 Generated 105 chars in 8.383105s
+2026-12-25 01:41:33 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.20s
+2026-12-25 01:41:33 DEBUG    core                  [1] 0.2991 Outcome.pdf
+2026-12-25 01:41:33 DEBUG    core                  [2] 0.3606 Outcome.pdf
+2026-12-25 01:41:33 DEBUG    core                  [3] 0.3711 Outcome.pdf
+2026-12-25 01:41:33 DEBUG    core                  [4] 0.3737 Outcome.pdf
+2026-12-25 01:42:20 INFO     core                 Generated 73 chars in 46.606439s
+2026-12-25 01:42:24 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.13s
+2026-12-25 01:42:24 DEBUG    core                  [1] 0.2109 Outcome.pdf
+2026-12-25 01:42:24 DEBUG    core                  [2] 0.2412 Outcome.pdf
+2026-12-25 01:42:24 DEBUG    core                  [3] 0.2993 Outcome.pdf
+2026-12-25 01:42:24 DEBUG    core                  [4] 0.3044 Outcome.pdf
+2026-12-25 01:42:56 INFO     core                 Generated 48 chars in 32.398307s
+2026-12-25 01:43:00 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.11s
+2026-12-25 01:43:00 DEBUG    core                  [1] 0.2917 Outcome.pdf
+2026-12-25 01:43:00 DEBUG    core                  [2] 0.2941 Outcome.pdf
+2026-12-25 01:43:00 DEBUG    core                  [3] 0.3001 Outcome.pdf
+2026-12-25 01:43:00 DEBUG    core                  [4] 0.3077 Outcome.pdf
+2026-12-25 01:43:39 INFO     core                 Generated 70 chars in 38.603823s
+2026-12-25 01:43:43 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.10s
+2026-12-25 01:43:43 DEBUG    core                  [1] 0.3477 Outcome.pdf
+2026-12-25 01:43:43 DEBUG    core                  [2] 0.3528 Outcome.pdf
+2026-12-25 01:43:43 DEBUG    core                  [3] 0.3578 Outcome.pdf
+2026-12-25 01:43:43 DEBUG    core                  [4] 0.3604 Outcome.pdf
+2026-12-25 01:44:23 INFO     core                 Generated 48 chars in 40.076091s
+2026-12-25 01:44:27 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.07s
+2026-12-25 01:44:27 DEBUG    core                  [1] 0.3106 Outcome.pdf
+2026-12-25 01:44:27 DEBUG    core                  [2] 0.3191 Outcome.pdf
+2026-12-25 01:44:27 DEBUG    core                  [3] 0.3374 Outcome.pdf
+2026-12-25 01:44:27 DEBUG    core                  [4] 0.3394 Outcome.pdf
+2026-12-25 01:45:06 INFO     core                 Generated 48 chars in 38.864332s
+2026-12-25 01:45:10 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.09s
+2026-12-25 01:45:10 DEBUG    core                  [1] 0.2752 Outcome.pdf
+2026-12-25 01:45:10 DEBUG    core                  [2] 0.2798 Outcome.pdf
+2026-12-25 01:45:10 DEBUG    core                  [3] 0.2801 Outcome.pdf
+2026-12-25 01:45:10 DEBUG    core                  [4] 0.2804 Outcome.pdf
+2026-12-25 01:45:58 INFO     core                 Generated 113 chars in 47.808865s
+2026-12-25 01:46:04 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.07s
+2026-12-25 01:46:04 DEBUG    core                  [1] 0.3318 Outcome.pdf
+2026-12-25 01:46:04 DEBUG    core                  [2] 0.3558 Outcome.pdf
+2026-12-25 01:46:04 DEBUG    core                  [3] 0.3817 Outcome.pdf
+2026-12-25 01:46:04 DEBUG    core                  [4] 0.3918 Outcome.pdf
+2026-12-25 01:46:46 INFO     core                 Generated 83 chars in 42.207876s
+2026-12-25 01:46:51 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.10s
+2026-12-25 01:46:51 DEBUG    core                  [1] 0.2989 Outcome.pdf
+2026-12-25 01:46:51 DEBUG    core                  [2] 0.3079 Outcome.pdf
+2026-12-25 01:46:51 DEBUG    core                  [3] 0.3108 Outcome.pdf
+2026-12-25 01:46:51 DEBUG    core                  [4] 0.3162 Outcome.pdf
+2026-12-25 01:47:24 INFO     core                 Generated 48 chars in 33.434927s
+2026-12-25 01:47:28 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.08s
+2026-12-25 01:47:28 DEBUG    core                  [1] 0.2936 Outcome.pdf
+2026-12-25 01:47:28 DEBUG    core                  [2] 0.3328 Outcome.pdf
+2026-12-25 01:47:28 DEBUG    core                  [3] 0.3600 Outcome.pdf
+2026-12-25 01:47:28 DEBUG    core                  [4] 0.3623 Outcome.pdf
+2026-12-25 01:48:09 INFO     core                 Generated 103 chars in 41.070469s
+2026-12-25 01:48:14 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.08s
+2026-12-25 01:48:14 DEBUG    core                  [1] 0.2522 Outcome.pdf
+2026-12-25 01:48:14 DEBUG    core                  [2] 0.3408 Outcome.pdf
+2026-12-25 01:48:14 DEBUG    core                  [3] 0.3525 Outcome.pdf
+2026-12-25 01:48:14 DEBUG    core                  [4] 0.3559 Outcome.pdf
+2026-12-25 01:49:03 INFO     core                 Generated 68 chars in 48.884413s
+2026-12-25 01:49:07 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.09s
+2026-12-25 01:49:07 DEBUG    core                  [1] 0.2760 Outcome.pdf
+2026-12-25 01:49:07 DEBUG    core                  [2] 0.2944 Outcome.pdf
+2026-12-25 01:49:07 DEBUG    core                  [3] 0.3110 Outcome.pdf
+2026-12-25 01:49:07 DEBUG    core                  [4] 0.3134 Outcome.pdf
+2026-12-25 01:49:50 INFO     core                 Generated 72 chars in 43.431001s
+2026-12-25 01:49:55 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.10s
+2026-12-25 01:49:55 DEBUG    core                  [1] 0.2940 Outcome.pdf
+2026-12-25 01:49:55 DEBUG    core                  [2] 0.2968 Outcome.pdf
+2026-12-25 01:49:55 DEBUG    core                  [3] 0.2987 Outcome.pdf
+2026-12-25 01:49:55 DEBUG    core                  [4] 0.3117 Outcome.pdf
+2026-12-25 01:50:39 INFO     core                 Generated 108 chars in 44.347545s
+2026-12-25 01:50:44 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.09s
+2026-12-25 01:50:44 DEBUG    core                  [1] 0.3815 Outcome.pdf
+2026-12-25 01:50:44 DEBUG    core                  [2] 0.3930 Outcome.pdf
+2026-12-25 01:50:44 DEBUG    core                  [3] 0.4042 Outcome.pdf
+2026-12-25 01:50:44 DEBUG    core                  [4] 0.4050 Outcome.pdf
+2026-12-25 01:51:31 INFO     core                 Generated 98 chars in 46.824342s
+2026-12-25 01:51:36 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.09s
+2026-12-25 01:51:36 DEBUG    core                  [1] 0.2414 Outcome.pdf
+2026-12-25 01:51:36 DEBUG    core                  [2] 0.2717 Outcome.pdf
+2026-12-25 01:51:36 DEBUG    core                  [3] 0.3290 Outcome.pdf
+2026-12-25 01:51:36 DEBUG    core                  [4] 0.3331 Outcome.pdf
+2026-12-25 01:52:19 INFO     core                 Generated 102 chars in 43.285620s
+2026-12-25 01:52:24 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.08s
+2026-12-25 01:52:24 DEBUG    core                  [1] 0.2581 Outcome.pdf
+2026-12-25 01:52:24 DEBUG    core                  [2] 0.2792 Outcome.pdf
+2026-12-25 01:52:24 DEBUG    core                  [3] 0.2833 Outcome.pdf
+2026-12-25 01:52:24 DEBUG    core                  [4] 0.3470 Outcome.pdf
+2026-12-25 01:53:13 INFO     core                 Generated 84 chars in 49.475565s
+2026-12-25 01:53:18 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.10s
+2026-12-25 01:53:18 DEBUG    core                  [1] 0.2471 Outcome.pdf
+2026-12-25 01:53:18 DEBUG    core                  [2] 0.2677 Outcome.pdf
+2026-12-25 01:53:18 DEBUG    core                  [3] 0.2743 Outcome.pdf
+2026-12-25 01:53:18 DEBUG    core                  [4] 0.2754 Outcome.pdf
+2026-12-25 01:54:05 INFO     core                 Generated 77 chars in 46.451499s
+2026-12-25 01:54:09 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.08s
+2026-12-25 01:54:09 DEBUG    core                  [1] 0.2912 Outcome.pdf
+2026-12-25 01:54:09 DEBUG    core                  [2] 0.2999 Outcome.pdf
+2026-12-25 01:54:09 DEBUG    core                  [3] 0.3142 Outcome.pdf
+2026-12-25 01:54:09 DEBUG    core                  [4] 0.3415 Outcome.pdf
+2026-12-25 01:54:56 INFO     core                 Generated 101 chars in 46.405702s
+2026-12-25 01:55:01 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.09s
+2026-12-25 01:55:01 DEBUG    core                  [1] 0.2147 Outcome.pdf
+2026-12-25 01:55:01 DEBUG    core                  [2] 0.2993 Outcome.pdf
+2026-12-25 01:55:01 DEBUG    core                  [3] 0.3241 Outcome.pdf
+2026-12-25 01:55:01 DEBUG    core                  [4] 0.3498 Outcome.pdf
+2026-12-25 01:55:24 INFO     core                 Generated 123 chars in 23.175406s
+2026-12-25 01:55:29 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.11s
+2026-12-25 01:55:29 DEBUG    core                  [1] 0.3090 Outcome.pdf
+2026-12-25 01:55:29 DEBUG    core                  [2] 0.3619 Outcome.pdf
+2026-12-25 01:55:29 DEBUG    core                  [3] 0.3663 Outcome.pdf
+2026-12-25 01:55:29 DEBUG    core                  [4] 0.3826 Outcome.pdf
+2026-12-25 01:56:08 INFO     core                 Generated 135 chars in 38.556023s
+2026-12-25 01:56:13 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.08s
+2026-12-25 01:56:13 DEBUG    core                  [1] 0.3278 Outcome.pdf
+2026-12-25 01:56:13 DEBUG    core                  [2] 0.3691 Outcome.pdf
+2026-12-25 01:56:13 DEBUG    core                  [3] 0.3744 Outcome.pdf
+2026-12-25 01:56:13 DEBUG    core                  [4] 0.3846 Outcome.pdf
+2026-12-25 01:56:44 INFO     core                 Generated 48 chars in 30.831062s
+2026-12-25 01:56:48 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.08s
+2026-12-25 01:56:48 DEBUG    core                  [1] 0.3060 Outcome.pdf
+2026-12-25 01:56:48 DEBUG    core                  [2] 0.3164 Outcome.pdf
+2026-12-25 01:56:48 DEBUG    core                  [3] 0.3170 Outcome.pdf
+2026-12-25 01:56:48 DEBUG    core                  [4] 0.3215 Outcome.pdf
+2026-12-25 01:57:21 INFO     core                 Generated 89 chars in 33.129073s
+2026-12-25 01:57:26 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.11s
+2026-12-25 01:57:26 DEBUG    core                  [1] 0.2995 Outcome.pdf
+2026-12-25 01:57:26 DEBUG    core                  [2] 0.3170 Outcome.pdf
+2026-12-25 01:57:26 DEBUG    core                  [3] 0.3354 Outcome.pdf
+2026-12-25 01:57:26 DEBUG    core                  [4] 0.3600 Outcome.pdf
+2026-12-25 01:57:42 INFO     core                 Generated 124 chars in 16.377786s
+2026-12-25 01:57:47 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.08s
+2026-12-25 01:57:47 DEBUG    core                  [1] 0.1750 Outcome.pdf
+2026-12-25 01:57:47 DEBUG    core                  [2] 0.2615 Outcome.pdf
+2026-12-25 01:57:47 DEBUG    core                  [3] 0.3153 Outcome.pdf
+2026-12-25 01:57:47 DEBUG    core                  [4] 0.3156 Outcome.pdf
+2026-12-25 01:58:29 INFO     core                 Generated 105 chars in 41.592898s
+2026-12-25 01:58:33 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.06s
+2026-12-25 01:58:33 DEBUG    core                  [1] 0.2390 Outcome.pdf
+2026-12-25 01:58:33 DEBUG    core                  [2] 0.2639 Outcome.pdf
+2026-12-25 01:58:33 DEBUG    core                  [3] 0.2867 Outcome.pdf
+2026-12-25 01:58:33 DEBUG    core                  [4] 0.2988 Outcome.pdf
+2026-12-25 01:59:15 INFO     core                 Generated 132 chars in 41.802026s
+2026-12-25 01:59:20 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.08s
+2026-12-25 01:59:20 DEBUG    core                  [1] 0.3307 Outcome.pdf
+2026-12-25 01:59:20 DEBUG    core                  [2] 0.3689 Outcome.pdf
+2026-12-25 01:59:20 DEBUG    core                  [3] 0.3751 Outcome.pdf
+2026-12-25 01:59:20 DEBUG    core                  [4] 0.3787 Outcome.pdf
+2026-12-25 01:59:55 INFO     core                 Generated 134 chars in 34.805123s
+2026-12-25 02:00:00 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.07s
+2026-12-25 02:00:00 DEBUG    core                  [1] 0.3638 Outcome.pdf
+2026-12-25 02:00:00 DEBUG    core                  [2] 0.3776 Outcome.pdf
+2026-12-25 02:00:00 DEBUG    core                  [3] 0.3779 Outcome.pdf
+2026-12-25 02:00:00 DEBUG    core                  [4] 0.3832 Outcome.pdf
+2026-12-25 02:00:40 INFO     core                 Generated 48 chars in 40.578520s
+2026-12-25 02:00:45 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.08s
+2026-12-25 02:00:45 DEBUG    core                  [1] 0.2675 Outcome.pdf
+2026-12-25 02:00:45 DEBUG    core                  [2] 0.2732 Outcome.pdf
+2026-12-25 02:00:45 DEBUG    core                  [3] 0.2900 Outcome.pdf
+2026-12-25 02:00:45 DEBUG    core                  [4] 0.3150 Outcome.pdf
+2026-12-25 02:01:37 INFO     core                 Generated 180 chars in 52.204596s
+2026-12-25 02:01:44 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.08s
+2026-12-25 02:01:44 DEBUG    core                  [1] 0.2722 Outcome.pdf
+2026-12-25 02:01:44 DEBUG    core                  [2] 0.2759 Outcome.pdf
+2026-12-25 02:01:44 DEBUG    core                  [3] 0.2921 Outcome.pdf
+2026-12-25 02:01:44 DEBUG    core                  [4] 0.3026 Outcome.pdf
+2026-12-25 02:02:24 INFO     core                 Generated 387 chars in 40.377358s
+2026-12-25 02:02:31 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.07s
+2026-12-25 02:02:31 DEBUG    core                  [1] 0.2906 Outcome.pdf
+2026-12-25 02:02:31 DEBUG    core                  [2] 0.3180 Outcome.pdf
+2026-12-25 02:02:31 DEBUG    core                  [3] 0.3229 Outcome.pdf
+2026-12-25 02:02:31 DEBUG    core                  [4] 0.3251 Outcome.pdf
+2026-12-25 02:03:17 INFO     core                 Generated 96 chars in 46.026938s
+2026-12-25 02:03:21 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.09s
+2026-12-25 02:03:21 DEBUG    core                  [1] 0.2060 Outcome.pdf
+2026-12-25 02:03:21 DEBUG    core                  [2] 0.2740 Outcome.pdf
+2026-12-25 02:03:21 DEBUG    core                  [3] 0.2800 Outcome.pdf
+2026-12-25 02:03:21 DEBUG    core                  [4] 0.2821 Outcome.pdf
+2026-12-25 02:04:07 INFO     core                 Generated 423 chars in 45.456558s
+2026-12-25 02:04:13 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.09s
+2026-12-25 02:04:13 DEBUG    core                  [1] 0.3936 Outcome.pdf
+2026-12-25 02:04:13 DEBUG    core                  [2] 0.4144 Outcome.pdf
+2026-12-25 02:04:13 DEBUG    core                  [3] 0.4495 Outcome.pdf
+2026-12-25 02:04:13 DEBUG    core                  [4] 0.4579 Outcome.pdf
+2026-12-25 02:04:47 INFO     core                 Generated 73 chars in 33.314808s
+2026-12-25 02:04:52 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.10s
+2026-12-25 02:04:52 DEBUG    core                  [1] 0.3367 Outcome.pdf
+2026-12-25 02:04:52 DEBUG    core                  [2] 0.3392 Outcome.pdf
+2026-12-25 02:04:52 DEBUG    core                  [3] 0.3408 Outcome.pdf
+2026-12-25 02:04:52 DEBUG    core                  [4] 0.3477 Outcome.pdf
+2026-12-25 02:05:33 INFO     core                 Generated 91 chars in 41.005444s
+2026-12-25 02:05:35 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.11s
+2026-12-25 02:05:35 DEBUG    core                  [1] 0.2783 Outcome.pdf
+2026-12-25 02:05:35 DEBUG    core                  [2] 0.2787 Outcome.pdf
+2026-12-25 02:05:35 DEBUG    core                  [3] 0.2796 Outcome.pdf
+2026-12-25 02:05:35 DEBUG    core                  [4] 0.2837 Outcome.pdf
+2026-12-25 02:06:19 INFO     core                 Generated 48 chars in 44.289105s
+2026-12-25 02:06:21 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.10s
+2026-12-25 02:06:21 DEBUG    core                  [1] 0.3066 Outcome.pdf
+2026-12-25 02:06:21 DEBUG    core                  [2] 0.3729 Outcome.pdf
+2026-12-25 02:06:21 DEBUG    core                  [3] 0.3870 Outcome.pdf
+2026-12-25 02:06:21 DEBUG    core                  [4] 0.4170 Outcome.pdf
+2026-12-25 02:06:47 INFO     core                 Generated 48 chars in 25.525455s
+2026-12-25 02:06:49 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.09s
+2026-12-25 02:06:49 DEBUG    core                  [1] 0.2981 Outcome.pdf
+2026-12-25 02:06:49 DEBUG    core                  [2] 0.3044 Outcome.pdf
+2026-12-25 02:06:49 DEBUG    core                  [3] 0.3330 Outcome.pdf
+2026-12-25 02:06:49 DEBUG    core                  [4] 0.3362 Outcome.pdf
+2026-12-25 02:07:30 INFO     core                 Generated 48 chars in 41.177649s
+2026-12-25 02:07:32 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.07s
+2026-12-25 02:07:32 DEBUG    core                  [1] 0.5434 Outcome.pdf
+2026-12-25 02:07:32 DEBUG    core                  [2] 0.5465 Outcome.pdf
+2026-12-25 02:07:32 DEBUG    core                  [3] 0.5466 Outcome.pdf
+2026-12-25 02:07:32 DEBUG    core                  [4] 0.5503 Outcome.pdf
+2026-12-25 02:07:46 INFO     core                 Generated 48 chars in 13.745640s
+2026-12-25 02:09:40 INFO     __main__             Deleted C:\Gen AI projects\rag-llama3\chroma_db
+2026-12-25 02:09:40 INFO     __main__             Loading documents from C:\Gen AI projects\rag-llama3\docs
+2026-12-25 02:09:45 INFO     __main__             Loaded Outcome.pdf (280 parts)
+2026-12-25 02:09:45 INFO     __main__             Loaded 280 documents
+2026-12-25 02:09:45 INFO     __main__             Split into 532 chunks, kept 529 after dropping tiny ones
+2026-12-25 02:09:45 INFO     __main__             Embedding and indexing 529 chunks (this is the slow part)
+2026-12-25 02:10:09 INFO     __main__             Indexed 100/529 (4.2 chunks/s)
+2026-12-25 02:10:41 INFO     __main__             Indexed 200/529 (3.1 chunks/s)
+2026-12-25 02:11:09 INFO     __main__             Indexed 300/529 (3.6 chunks/s)
+2026-12-25 02:11:37 INFO     __main__             Indexed 400/529 (3.6 chunks/s)
+2026-12-25 02:12:03 INFO     __main__             Indexed 500/529 (3.9 chunks/s)
+2026-12-25 02:12:10 INFO     __main__             Indexed 529/529 (3.7 chunks/s)
+2026-12-25 02:12:10 INFO     __main__             Done: collection holds 529 chunks (150.452311s total)
+2026-12-25 02:15:07 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 02:15:09 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.12s
+2026-12-25 02:15:09 DEBUG    core                  [1] 0.3068 Outcome.pdf
+2026-12-25 02:15:09 DEBUG    core                  [2] 0.3412 Outcome.pdf
+2026-12-25 02:15:09 DEBUG    core                  [3] 0.3509 Outcome.pdf
+2026-12-25 02:15:09 DEBUG    core                  [4] 0.4050 Outcome.pdf
+2026-12-25 02:15:50 INFO     core                 Generated 71 chars in 40.690434s
+2026-12-25 02:16:58 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 02:17:00 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.09s
+2026-12-25 02:17:00 DEBUG    core                  [1] 0.3068 Outcome.pdf
+2026-12-25 02:17:00 DEBUG    core                  [2] 0.3412 Outcome.pdf
+2026-12-25 02:17:00 DEBUG    core                  [3] 0.3509 Outcome.pdf
+2026-12-25 02:17:00 DEBUG    core                  [4] 0.4050 Outcome.pdf
+2026-12-25 02:17:04 INFO     core                 Generated 71 chars in 4.197606s
+2026-12-25 02:18:26 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 02:18:28 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.11s
+2026-12-25 02:18:28 DEBUG    core                  [1] 0.3814 Outcome.pdf
+2026-12-25 02:18:28 DEBUG    core                  [2] 0.3918 Outcome.pdf
+2026-12-25 02:18:28 DEBUG    core                  [3] 0.3926 Outcome.pdf
+2026-12-25 02:18:28 DEBUG    core                  [4] 0.4064 Outcome.pdf
+2026-12-25 02:18:47 INFO     core                 Generated 48 chars in 18.471345s
+2026-12-25 02:19:37 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 02:19:39 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.13s
+2026-12-25 02:19:39 DEBUG    core                  [1] 0.3936 Outcome.pdf
+2026-12-25 02:19:39 DEBUG    core                  [2] 0.4144 Outcome.pdf
+2026-12-25 02:19:39 DEBUG    core                  [3] 0.4495 Outcome.pdf
+2026-12-25 02:19:39 DEBUG    core                  [4] 0.4579 Outcome.pdf
+2026-12-25 02:20:02 INFO     core                 Generated 73 chars in 23.127209s
+2026-12-25 02:22:46 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 02:22:48 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.19s
+2026-12-25 02:22:48 DEBUG    core                  [1] 0.3377 Outcome.pdf
+2026-12-25 02:22:48 DEBUG    core                  [2] 0.3678 Outcome.pdf
+2026-12-25 02:22:48 DEBUG    core                  [3] 0.3970 Outcome.pdf
+2026-12-25 02:22:48 DEBUG    core                  [4] 0.4000 Outcome.pdf
+2026-12-25 02:23:15 INFO     core                 Generated 106 chars in 26.961123s
+2026-12-25 03:09:00 INFO     __main__             Starting app
+2026-12-25 03:09:00 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 03:12:23 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 03:12:25 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.93s
+2026-12-25 03:12:25 DEBUG    core                  [1] 0.3422 Outcome.pdf
+2026-12-25 03:12:25 DEBUG    core                  [2] 0.3772 Outcome.pdf
+2026-12-25 03:12:25 DEBUG    core                  [3] 0.4004 Outcome.pdf
+2026-12-25 03:12:25 DEBUG    core                  [4] 0.4052 Outcome.pdf
+2026-12-25 03:14:18 INFO     core                 Rewrote 'what about men?' as "What is the budget allocation for men's safety?"
+2026-12-25 03:14:18 INFO     core                 Opened collection 'my_docs' with 529 chunks
+2026-12-25 03:14:20 INFO     core                 Retrieved 4/4 within distance 0.80 in 2.21s
+2026-12-25 03:14:20 DEBUG    core                  [1] 0.4169 Outcome.pdf
+2026-12-25 03:14:20 DEBUG    core                  [2] 0.4322 Outcome.pdf
+2026-12-25 03:14:20 DEBUG    core                  [3] 0.4347 Outcome.pdf
+2026-12-25 03:14:20 DEBUG    core                  [4] 0.4348 Outcome.pdf

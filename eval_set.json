@@ -1,0 +1,261 @@
+[
+  {
+    "question": "What is the financial outlay for PM-KISAN in 2023-24?",
+    "expected_answer": "Rs 60,000 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [10],
+    "type": "outlay"
+  },
+  {
+    "question": "How much has been allocated to the Urea Subsidy scheme?",
+    "expected_answer": "Rs 1,31,100.12 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [25],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the financial outlay for food subsidy to the Food Corporation of India under the National Food Security Act?",
+    "expected_answer": "Rs 1,37,207 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [46],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the 2023-24 outlay for the Jal Jeevan Mission?",
+    "expected_answer": "Rs 70,000 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [172],
+    "type": "outlay"
+  },
+  {
+    "question": "How much is allocated to Pradhan Mantri Awas Yojana Gramin?",
+    "expected_answer": "Rs 54,487 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [207],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the financial outlay for Samagra Shiksha?",
+    "expected_answer": "Rs 37,453.47 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [64],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the outlay for Ayushman Bharat PMJAY in 2023-24?",
+    "expected_answer": "Rs 7,200 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [120],
+    "type": "outlay"
+  },
+  {
+    "question": "How much money is allocated to the Smart Cities Mission?",
+    "expected_answer": "Rs 8,000 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [149],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the financial outlay for Pradhan Mantri Matsya Sampada Yojana?",
+    "expected_answer": "Rs 2,000 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [98],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the allocation for the Prime Minister's Employment Generation Programme?",
+    "expected_answer": "Rs 2,700 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [175],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the outlay for Eklavya Model Residential Schools?",
+    "expected_answer": "Rs 5,943 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [270],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the financial outlay for Railway track renewals?",
+    "expected_answer": "Rs 17,296.84 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [201],
+    "type": "outlay"
+  },
+  {
+    "question": "How much is allocated to the Crop Insurance Scheme, Pradhan Mantri Fasal Bima Yojana?",
+    "expected_answer": "Rs 13,625 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [11],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the outlay for the Modified Interest Subvention Scheme?",
+    "expected_answer": "Rs 23,000 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [10],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the financial outlay for DAY-NRLM, the National Rural Livelihoods Mission?",
+    "expected_answer": "Rs 14,129.17 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [207],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the outlay for the PM-KUSUM solar scheme?",
+    "expected_answer": "Rs 1,996.46 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [188],
+    "type": "outlay"
+  },
+  {
+    "question": "What is the financial outlay for the Skill India Programme?",
+    "expected_answer": "Rs 2,278.37 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [246],
+    "type": "outlay"
+  },
+  {
+    "question": "What area is targeted to be insured under crop insurance in 2023-24?",
+    "expected_answer": "435 lakh hectares",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [11],
+    "type": "target"
+  },
+  {
+    "question": "What is the target for total domestic production of urea?",
+    "expected_answer": "284 LMT (lakh metric tonnes)",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [25],
+    "type": "target"
+  },
+  {
+    "question": "How many additional Functional Household Tap Connections are targeted under the Jal Jeevan Mission?",
+    "expected_answer": "4,00,00,000 (4 crore) connections",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [172],
+    "type": "target"
+  },
+  {
+    "question": "How many masons are targeted to be trained under PMAY-Gramin?",
+    "expected_answer": "50,000 masons",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [207],
+    "type": "target"
+  },
+  {
+    "question": "How many new projects are targeted under PMEGP in 2023-24?",
+    "expected_answer": "77,700 new projects",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [175],
+    "type": "target"
+  },
+  {
+    "question": "How many Ayushman cards are estimated to be issued to beneficiaries?",
+    "expected_answer": "330 lakh cards",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [120],
+    "type": "target"
+  },
+  {
+    "question": "What length of railway track is targeted to be renewed in 2023-24?",
+    "expected_answer": "4,800 km",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [201],
+    "type": "target"
+  },
+  {
+    "question": "What is the target for total fish production during the financial year?",
+    "expected_answer": "200 lakh tonnes",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [98],
+    "type": "target"
+  },
+  {
+    "question": "How many eligible beneficiaries are targeted to be enrolled by State and UT administrations under PM-KISAN?",
+    "expected_answer": "3.34 crore beneficiaries",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [10],
+    "type": "target"
+  },
+  {
+    "question": "Of the PMAY-U outlay, how much is earmarked for interest payment on the EBR loan and administrative expenditure?",
+    "expected_answer": "Rs 1,772 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [159],
+    "type": "detail"
+  },
+  {
+    "question": "Which is larger, the outlay for urea subsidy or the outlay for food subsidy to FCI?",
+    "expected_answer": "Food subsidy to FCI, at Rs 1,37,207 crore, is larger than the urea subsidy at Rs 1,31,100.12 crore",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [25, 46],
+    "type": "multi-hop"
+  },
+  {
+    "question": "Which ministry published this Outcome Budget and for which financial year?",
+    "expected_answer": "The Ministry of Finance, Government of India, for 2023-24",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [1, 2],
+    "type": "metadata"
+  },
+  {
+    "question": "What is the Demand Number for the Department of Agriculture and Farmers' Welfare?",
+    "expected_answer": "Demand No. 1",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [8, 10],
+    "type": "metadata"
+  },
+  {
+    "question": "Since which year have expected outputs and outcomes of schemes been presented alongside financial outlays?",
+    "expected_answer": "Since 2017-18",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [4],
+    "type": "metadata"
+  },
+  {
+    "question": "Who signed the acknowledgements as Finance Secretary?",
+    "expected_answer": "Shri T.V. Somanathan, Finance Secretary and Secretary, Department of Expenditure",
+    "expected_source": "Outcome.pdf",
+    "expected_pages": [6],
+    "type": "metadata"
+  },
+  {
+    "question": "What is the financial outlay of the Ministry of Defence?",
+    "expected_answer": "NOT_IN_DOCS",
+    "expected_source": null,
+    "expected_pages": [],
+    "type": "negative-adversarial"
+  },
+  {
+    "question": "What is the financial outlay for PM-KISAN in 2024-25?",
+    "expected_answer": "NOT_IN_DOCS",
+    "expected_source": null,
+    "expected_pages": [],
+    "type": "negative-adversarial"
+  },
+  {
+    "question": "How much was actually spent on the Jal Jeevan Mission, against the target?",
+    "expected_answer": "NOT_IN_DOCS",
+    "expected_source": null,
+    "expected_pages": [],
+    "type": "negative-adversarial"
+  },
+  {
+    "question": "What was India's GDP growth rate in 2023?",
+    "expected_answer": "NOT_IN_DOCS",
+    "expected_source": null,
+    "expected_pages": [],
+    "type": "negative"
+  },
+  {
+    "question": "What is the capital of Brazil?",
+    "expected_answer": "NOT_IN_DOCS",
+    "expected_source": null,
+    "expected_pages": [],
+    "type": "negative"
+  }
+]
