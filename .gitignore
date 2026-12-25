@@ -1,4 +1,11 @@
-
 .venv/
 __pycache__/
+*.pyc
 .env
+
+# generated at runtime
+chroma_db/
+logs/
+
+# editor settings
+.vscode/
