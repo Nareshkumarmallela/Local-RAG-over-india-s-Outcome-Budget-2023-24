@@ -70,36 +70,36 @@ if question:
             for m in st.session_state.messages[:-1]
         ]
 
-    search_query = question
-    if history:
-        with st.spinner("Understanding the question.."):
-            search_query = condense(question, history)
-        if search_query != question:
-            st.caption(f"Searching for: {search_query}")
+        search_query = question
+        if history:
+            with st.spinner("Understanding the question.."):
+                search_query = condense(question, history)
+            if search_query != question:
+                st.caption(f"Searching for: {search_query}")
 
-    with st.spinner("Searching your documents...."):
-        kept, scored, retrieval_seconds = retrieve(search_query, k, max_distance)
+        with st.spinner("Searching your documents...."):
+            kept, scored, retrieval_seconds = retrieve(search_query, k, max_distance)
 
-    if not kept:
-        answer = config.REFUSAL
-        st.markdown(answer)
-        log_query(question, search_query, scored,answer,
-                    {"retrieval": retrieval_seconds})
-    else:
-        documents = [document for document, _ in kept]
-        answer = st.write_stream(
-            get_answer_chain().stream({
-                "context": format_docs(documents),
-                "question": search_query,
-            })
-        )
-        log_query(question, search_query,kept, answer,
-                    {"retrieval": retrieval_seconds})
+        if not kept:
+            answer = config.REFUSAL
+            st.markdown(answer)
+            log_query(question, search_query, scored,answer,
+                        {"retrieval": retrieval_seconds})
+        else:
+            documents = [document for document, _ in kept]
+            answer = st.write_stream(
+                get_answer_chain().stream({
+                    "context": format_docs(documents),
+                    "question": search_query,
+                })
+            )
+            log_query(question, search_query,kept, answer,
+                        {"retrieval": retrieval_seconds})
 
-        with st.expander(f"Sources ({len(kept)})"):
-            for index, (document, score) in enumerate(kept, start=1):
-                st.markdown(f"**{label(document,index)}** — distance {score:.3f}")
-                if show_chunks:
-                    st.text(document.page_content[:800])
+            with st.expander(f"Sources ({len(kept)})"):
+                for index, (document, score) in enumerate(kept, start=1):
+                    st.markdown(f"**{label(document,index)}** — distance {score:.3f}")
+                    if show_chunks:
+                        st.text(document.page_content[:800])
 
     st.session_state.messages.append({"role": "assistant", "content": answer})
